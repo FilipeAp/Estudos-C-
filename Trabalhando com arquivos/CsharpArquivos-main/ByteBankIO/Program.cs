@@ -18,13 +18,18 @@ partial class Program
         //    escritor.WriteLine(1233489009876542);
 
         //}
+        var linhas = File.ReadAllLines("contas.txt");
+        Console.WriteLine(linhas.Length);
 
-        //Console.WriteLine("Aplicação Finalizada...");
+        //foreach (var linha in linhas)
+        //{
+        //    Console.WriteLine(linha);
+        //}
 
-        EscritaBinaria();
-        LeituraBinaria();
+        var bytesArquivo = File.ReadAllBytes("contas.txt");
+        Console.WriteLine($"Arquivo contas.txt possui {bytesArquivo.Length} bytes");
 
-        Console.WriteLine("Aplicação Finalizada ...");
+        File.WriteAllText("escrevendoComClasseFile.txt", "Testando File.WriteAllText");
 
         Console.ReadLine();
     }

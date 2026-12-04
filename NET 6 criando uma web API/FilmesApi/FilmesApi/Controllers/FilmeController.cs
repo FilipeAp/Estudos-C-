@@ -1,4 +1,6 @@
-﻿using FilmesApi.Data;
+﻿using AutoMapper;
+using FilmesApi.Data;
+using FilmesApi.Data.Dtos;
 using FilmesApi.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -9,15 +11,18 @@ namespace FilmesApi.Controllers;
 public class FilmeController : ControllerBase
 {
     private readonly FilmeContext _context;
+    private readonly IMapper _mapper;
 
-    public FilmeController(FilmeContext context)
+    public FilmeController(FilmeContext context, IMapper mapper)
     {
         _context = context;
+        _mapper = mapper;
     }
 
     [HttpPost]
-    public IActionResult AdicionaFilme([FromBody]Filme filme)
+    public IActionResult AdicionaFilme([FromBody]CreateFilmeDto filmeDto)
     {//Com o [FromBody] deixamos explicito que as informações são enviadas através do corpo da requisição.
+        Filme filme = _mapper.Map<Filme>(filmeDto);
         _context.Filmes.Add(filme);
         _context.SaveChanges();
         return CreatedAtAction(nameof(RecuperarFilmePorId), new { id = filme.Id }, filme); //O primeiro parâmetro será o método utilizado para retornar o elemento que acabamos de criar. O segundo parâmetro são os parâmetros que o método que passamos como primeiro parametro precisa para retornar o elemento que acabamos de criar. O terceiro parâmetro é o objeto que foi criado.
